@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>懶人包總目錄｜風格研究所</title>
+<meta name="description" content="風格研究所的免費懶人包全部在這裡：剪輯技巧、AI 指令與工具、企劃腳本、接案經營，挑一份點開就能用。">
+<meta property="og:title" content="懶人包總目錄｜風格研究所">
+<meta property="og:description" content="剪輯、AI 指令、企劃腳本、接案經營，挑一份點開就能用。">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+@font-face{font-family:"GT";src:url(../assets/guides/g-title.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"GB";src:url(../assets/guides/g-body.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--f-title:"GT","JX","PingFang TC","Noto Sans TC",sans-serif;--f-body:"GB","GS","PingFang TC","Noto Sans TC",sans-serif}
+/* VOICE everyday：粉絲在 LINE 裡點開、找一份拿走
+   IDEA 研究所的資料櫃：一格一格抽屜卡，抽屜面寫著 LINE 關鍵字
+   PICTURE 頂部紙面窗光 band＋搜尋與分類，下面就是整排抽屜卡
+   COLOUR 官網煙灰紙面、深炭灰字、香檳棕點綴、象牙白區塊
+   TYPE 金萱拿鐵標題＋源泉圓體內文（官網同款）
+   LAYOUT 桌機：標題左、精選付費卡右；下面 3 欄卡片。手機：單欄，分類列可橫滑 */
+:root{color-scheme:light}
+*{min-width:0}
+body{background:var(--paper2);overflow-x:clip}
+.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{padding-block:48px 40px}
+.top-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:44px;align-items:end}
+.top h1{font-size:clamp(30px,4.6vw,50px);line-height:1.28;margin:14px 0 14px}
+.top .lead{font-size:16.5px;color:var(--smoke);max-width:30em}
+.stat{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.stat div{display:flex;align-items:baseline;gap:8px}
+.stat b{font-family:var(--f-num);font-style:italic;font-weight:500;font-size:38px;line-height:1;color:var(--charcoal)}
+.stat span{font-size:13.5px;color:var(--smoke)}
+.paid{display:block;text-decoration:none;background:linear-gradient(160deg,#4E4F52,#3F4042);color:#EDEBE8;border-radius:22px;padding:26px 26px 24px;box-shadow:0 30px 60px -30px rgba(40,40,42,.45);transition:transform .2s}
+.paid:hover{transform:translateY(-3px)}
+.paid .tag{color:#C9B6A4}
+.paid h2{font-size:22px;margin:10px 0 8px;color:#F3F1EE}
+.paid p{font-size:14px;color:#C9C7C4;line-height:1.7}
+.paid .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.paid .price{margin:0}
+.paid .price b{color:#F3F1EE;font-size:38px}
+.paid .price span{color:#C9C7C4}
+.paid .go{font-family:var(--f-title);font-size:15px;white-space:nowrap}
+.paid .go::after{content:" →";color:#C9B6A4}
+
+.bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:20;background:rgba(214,214,213,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-block:1px solid var(--line);padding-block:12px}
+.bar-in{display:flex;gap:14px;align-items:center}
+.search{flex:0 0 260px;display:flex;align-items:center;gap:8px;background:#FAFAF9;border:1px solid rgba(72,73,75,.22);border-radius:999px;padding:0 16px;height:44px}
+.search svg{flex:none}
+.search input{border:0;background:transparent;font:16px var(--f-body);color:var(--charcoal);width:100%;outline:0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid rgba(72,73,75,.25);background:transparent;border-radius:999px;height:40px;padding:0 16px;font:14.5px var(--f-body);color:var(--charcoal);cursor:pointer;white-space:nowrap}
+.chip small{font-family:var(--f-tag);font-size:12px;color:var(--champ);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--charcoal);color:var(--ivory);border-color:var(--charcoal)}
+.chip[aria-pressed=true] small{color:#C9B6A4}
+.chip:focus-visible{outline:2px solid var(--champ);outline-offset:2px}
+
+.list{background:var(--ivory);padding-block:36px 80px}
+.group{margin-bottom:44px}
+.group-h{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.group-h h2{font-size:22px}
+.group-h span{font-size:13.5px;color:var(--smoke)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;text-decoration:none;color:inherit;background:rgba(250,250,249,.85);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:14px;box-shadow:0 14px 30px -22px rgba(72,73,75,.5);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 20px 36px -22px rgba(72,73,75,.6)}
+.card:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+.drawer{position:relative;border-radius:12px;aspect-ratio:1/1.12;background:radial-gradient(80% 70% at 15% 0%,#F4F4F3,rgba(244,244,243,0) 70%),linear-gradient(165deg,#E2E2E1,#CFD0CF);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;overflow:hidden}
+.drawer::before{content:"";position:absolute;left:50%;top:12px;width:26px;height:5px;margin-left:-13px;border-radius:3px;background:rgba(72,73,75,.28)}
+.drawer b{font-family:var(--f-title);font-size:19px;line-height:1.2;text-align:center;padding:0 6px;color:var(--charcoal);word-break:keep-all}
+.drawer i{font-family:var(--f-tag);font-style:normal;font-size:10px;letter-spacing:.18em;color:var(--champ)}
+.drawer.k-edit{background:radial-gradient(80% 70% at 15% 0%,#F6F2EE,rgba(246,242,238,0) 70%),linear-gradient(165deg,#E4DCD4,#D3C8BE)}
+.drawer.k-ai{background:radial-gradient(80% 70% at 15% 0%,#F2F3F4,rgba(242,243,244,0) 70%),linear-gradient(165deg,#DADDE0,#C7CBCF)}
+.drawer.k-plan{background:radial-gradient(80% 70% at 15% 0%,#F4F4F1,rgba(244,244,241,0) 70%),linear-gradient(165deg,#E1E1DA,#CFCFC6)}
+.drawer.k-biz{background:linear-gradient(165deg,#5A5B5E,#48494B)}
+.drawer.k-biz b{color:#F3F1EE}
+.drawer.k-biz::before{background:rgba(255,255,255,.3)}
+.drawer.k-meta{background:radial-gradient(80% 70% at 15% 0%,#F5EFE9,rgba(245,239,233,0) 70%),linear-gradient(165deg,#D8C9BB,#C2AE9D)}
+.cinfo{display:flex;flex-direction:column;gap:4px;padding-block:2px}
+.cinfo h3{font-size:16.5px;line-height:1.45;margin:0;display:flex;gap:8px;align-items:flex-start}
+.new{flex:none;font-family:var(--f-tag);font-size:10.5px;letter-spacing:.12em;color:#fff;background:var(--champ);border-radius:999px;padding:1px 8px;margin-top:3px}
+.cinfo p{font-size:13.5px;color:var(--smoke);line-height:1.65}
+.cinfo .foot{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.kw{font-size:12.5px;color:var(--smoke);white-space:nowrap}
+.kw b{font-weight:400;color:var(--charcoal);background:#ECE8E3;border-radius:6px;padding:1px 7px}
+.open{font-family:var(--f-title);font-size:14px;white-space:nowrap}
+.open::after{content:" →";color:var(--champ)}
+.empty{padding:40px 0;color:var(--smoke);text-align:center}
+.empty b{display:block;font-family:var(--f-title);font-size:18px;color:var(--charcoal);margin-bottom:6px}
+.preview-note{font-size:12.5px;color:var(--smoke);margin-top:8px}
+footer .btn-light{background:#F3F1EE;color:var(--charcoal)}
+footer .btn-ghost{color:#E9E8E6;border:1px solid rgba(255,255,255,.35)}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.top-grid{grid-template-columns:1fr;gap:28px}.bar-in{flex-direction:column;align-items:stretch;gap:10px}.search{flex:none}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.top{padding-block:32px 30px}.card{grid-template-columns:80px minmax(0,1fr)}.drawer b{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="https://stylelab-tw.github.io/" aria-label="風格研究所 官網"><img src="../assets/logo.png" alt="風格研究所 Logo"><span><b>風格研究所</b><small>STYLE LAB</small></span></a>
+    <a class="btn btn-dark" href="https://lin.ee/Q5kmamu">加入官方 LINE</a>
+  </div>
+</header>
+
+<main>
+  <div class="paper top">
+    <div class="light" aria-hidden="true"></div>
+    <div class="wrap top-grid">
+      <div>
+        <div class="tag">Free Guides · 懶人包總目錄</div>
+        <h1>風格研究所的懶人包，<br>全部都在這裡。</h1>
+        <p class="lead">剪輯、AI 指令、企劃腳本、接案經營，挑一份點開就能用。看到喜歡的，也可以在官方 LINE 回卡片上的關鍵字，懶人包會自動傳給你。</p>
+        <div class="stat"><div><b id="nTotal">38</b><span>份免費懶人包</span></div><div><b>5</b><span>個主題分類</span></div></div>
+      </div>
+      <a class="paid" href="https://portaly.cc/zw.weiwei/product/4edpKNXJZn9TJ3vuhwuB">
+        <div class="tag">Paid · 付費指令包</div>
+        <h2>全動畫 Reel 指令包</h2>
+        <p>一段口播錄音＋幾段指令給 Claude，做出黑金質感的全動畫 Reel。</p>
+        <div class="row"><div class="price"><b>299</b><span>NT$</span></div><span class="go">看介紹</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="wrap bar-in">
+      <label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6B6D70" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="搜尋：字幕、封面、Claude…" aria-label="搜尋懶人包"></label>
+      <div class="chips" id="chips" role="toolbar" aria-label="分類"></div>
+    </div>
+  </div>
+
+  <section class="list">
+    <div class="wrap">
+      <div id="out"></div>
+      <p class="preview-note">「NEW」是最近新增的懶人包。打不開的話，直接在官方 LINE 跟我說。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div style="max-width:520px">
+        <div class="tag" style="color:#C2AE9D">Learn with me</div>
+        <h2 style="margin:12px 0 16px">懶人包看完，<br>想把影片真的剪出來？</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-light" href="https://stylelab-tw.github.io/workshop.html">剪輯工作坊</a><a class="btn btn-ghost" href="https://lin.ee/Q5kmamu">加入官方 LINE</a></div>
+      </div>
+      <div class="contact">
+        <span><b>風格研究所 STYLE LAB</b></span>
+        <span>Instagram　<a href="https://www.instagram.com/_stylelab.2025/">@_stylelab.2025</a>・<a href="https://www.instagram.com/zw______/">@zw______</a></span>
+        <span>官網　<a href="https://stylelab-tw.github.io/">stylelab-tw.github.io</a></span>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 風格研究所 Style Lab</span><span>懶人包僅供個人學習使用，請勿轉售</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const CATS=[
+ {id:'edit',name:'剪輯技巧',en:'EDIT',note:'字幕、剪片流程、封面'},
+ {id:'ai',name:'AI 指令與工具',en:'AI',note:'Claude、自動發文、做小工具'},
+ {id:'plan',name:'企劃與腳本',en:'PLAN',note:'選題、開頭、文案、拍攝'},
+ {id:'biz',name:'接案與經營',en:'BIZ',note:'業主溝通、排程、定目標'},
+ {id:'meta',name:'命理選題',en:'MYSTIC',note:'用命理找選題靈感'}
+];
+const D=[
+ ['edit','斷句','3 個 AI 字幕指令','斷句、重點字、抓錯字三個指令直接複製，還有一次跑完的合併版。','https://www.canva.com/design/DAHby3NLmkc/TvK8mt-l3s67PmSoHD93TQ/view',1],
+ ['edit','規則','越剪越好 7 指令','把修改意見變成自己的剪輯規範，版本數越改越少。','https://www.canva.com/design/DAHb5r73eWk/IL8O5XIePvdry_DQuPmEVQ/view'],
+ ['edit','剪映','剪映新手 5 功能','分割、自動字幕、降噪、關鍵影格、變速，剪片時打開照著點。','https://drive.google.com/file/d/1GB-ZJHt5Roto1BVkqxz33sg6HX8dHPOl/view'],
+ ['edit','剪片','Edits 剪片指令','用 Claude 搭配 Edits 剪片的指令整理。','https://www.canva.com/d/o6aEif6ORouN4L5'],
+ ['edit','開剪','ChatCut 開剪指令包','ChatCut 開剪流程＋可以直接複製的指令版。','https://drive.google.com/file/d/1JOjeKcolE-JpgQjcZEzuaMRrpYaIYOAi/view'],
+ ['edit','流程','剪前剪後檢查表','剪之前、剪完之後各要檢查什麼，一張表看完。','https://canva.link/ny1bm08h66b94bd'],
+ ['edit','翻車','AI 剪片不翻車','給 AI 的剪輯指令範本、抓字幕同音錯字、配樂需求，再加 4 個加碼指令。','https://www.canva.com/design/DAHb5n9tbIY/V2JsEOwCs2tpwpO3R887LQ/view'],
+ ['edit','存檔','剪片存檔點','資料夾命名、版本紀錄、交件檢查、雲端同步、檔案救援，共 7 個 AI 指令。','https://www.canva.com/design/DAHb5rEujO0/WiwYrKUzV96YoHcGGy9ZBw/view'],
+ ['edit','讀取','讀取中 7 招','7 個短影音小技巧，每招配一句 AI 指令，附追問句和常見錯誤。','https://www.canva.com/design/DAHb5qhavoQ/wH3I349zCVFGoKiYcK-5hA/view'],
+ ['edit','封面','封面字 AI 指令包','7 個封面字指令，換成你的主題和觀眾就能用。','https://canva.link/hwj7rx78f6yfeoa'],
+ ['ai','AI','Claude 新手速查卡','8 頁看懂 Claude：記住你、5 條規則、好指令公式，指令可直接複製。','https://drive.google.com/file/d/1aGXsEz6mMMqkbO-DK24xs2-ExVJfVmaO/view'],
+ ['ai','切片','AI 課 5 成品指令卡','選題清單、60 秒口播稿、分鏡表、封面文案、一週排程，7 個指令照順序貼。','https://canva.link/x7sadyvxcqz8kt7',1],
+ ['ai','放行','確認發文按鈕','可以直接貼給 Claude 的完整指令、排程表欄位和按鈕規則。','https://www.canva.com/design/DAHbynzTRYI/Mbt-r-MK9yRMY5Ct_gCBYw/view',1],
+ ['ai','裝App','裝成 App 7 指令','把每天重複做的小事交給 Claude 做成工具，再裝成電腦 App。','https://www.canva.com/design/DAHcKlOqJTI/z5iw3wfRPJsmhr8xMuEFAQ/view'],
+ ['ai','遙控','LINE 遙控 AI','安裝指令、3 個安全設定指令，還有一張適不適合裝的判斷表。','https://www.canva.com/design/DAHcLZ2-U-8/WiQLKJMfjG_COLHOuwnA1g/view'],
+ ['ai','AI趨勢','Meta AI 立刻能用 5 招','每招寫了在哪裡點、適合做什麼，還附搭配用的 AI 指令。','https://www.canva.com/design/DAHbyxwt43o/76avrYj1CrfZxnse_D2rkg/view'],
+ ['ai','串接','自動發文指令卡','串接 Meta API、發文排程表、IG 改 Threads 版，7 個指令直接複製。','https://canva.link/rukvszv1pj9tqrj'],
+ ['ai','自動發','Meta API 指令卡','照檢查表確認帳號，再把指令整段貼給 Claude，一步一步帶你設定。','https://www.canva.com/d/LjM_75_AavQojdh'],
+ ['ai','點餐','互動網頁指令卡','5 個步驟的指令照順序貼給 Claude，做出自己的點餐網頁。','https://www.canva.com/design/DAHbyToSb_c/xdzdmTEFqX3pbTMMH-qkGw/view'],
+ ['ai','指令','AI 分工指令包','讓 AI 分工幫你做內容的指令整理。','https://drive.google.com/file/d/1MhJC4EI1FrWb6_6oOqn4UpgFgHqWzG_-/view'],
+ ['plan','新手','短影音策略懶人包','剛開始做短影音，先看這份把方向定好。','https://drive.google.com/file/d/1cJOO868h_odnkULNiwQbeMlrB-efUL8q/view'],
+ ['plan','開頭','10 種開頭句型表','每種句型都有公式和填空範例，還有餐飲、美業、接案 3 個例子。','https://www.canva.com/design/DAHb4DKln-Q/pqtKeJ5TiBK2xjU6XK6adQ/view'],
+ ['plan','點子','選題資料卡','7 個想題目指令，加上追問句、實際範例和常見錯誤。','https://www.canva.com/design/DAHbzprsPB4/vib9jDYE61-MED2yCZiwPQ/view'],
+ ['plan','元素','四元素創作者對照表','火土風水四種創作者，開頭、剪輯節奏、配樂一張表對照。','https://www.canva.com/d/6fe1bnwlva6RAdi'],
+ ['plan','開拍','今天就開拍','選題、30 秒口播稿、手機 3 鏡頭分鏡，再加 4 個加碼指令。','https://www.canva.com/design/DAHb4aQLN4A/naNJ-pd-DU3v12VHFZBqTw/view'],
+ ['plan','拆題','拆題指令卡','把一個大主題拆成好幾支能拍的題目，7 個指令直接複製。','https://drive.google.com/file/d/1DLaBfUO5IN89sGrjAGfullx5dKFLs4rh/view'],
+ ['plan','文案','Caption 指令卡','寫貼文說明文字的 7 個指令，附追問和範例。','https://drive.google.com/file/d/1MY5n2sz25sFa42bJwpfRrf6BUKRhsJ6E/view'],
+ ['plan','改寫','改寫指令卡','把舊內容改寫成新版本的 7 個指令，附追問和範例。','https://drive.google.com/file/d/1HZrCSMM0sbsM6L-f8xMIoeusYuBqa0mN/view'],
+ ['plan','清單','拍攝清單指令卡','開拍前把要拍的畫面列清楚，7 個指令直接複製。','https://drive.google.com/file/d/1jUJ1Ou_eyXLAd9qyXx0tOo-WjYtEaC55/view'],
+ ['plan','標籤','搜尋關鍵字指令卡','幫貼文找搜尋關鍵字的 7 個指令，附常見錯誤。','https://drive.google.com/file/d/1gid64DL4H3mYGBzMop-jHnWWSBmfRnlc/view'],
+ ['biz','任務','接案降星星','修改意見整理、客氣說明交付範圍、修改確認單，再加加價說明等指令。','https://www.canva.com/design/DAHb5sohELc/5oTkzRYAqFM995gErLZFRQ/view'],
+ ['biz','雙主角','一人公司雙主角','腳本變拍攝清單＋剪輯說明、剪輯前檢查表、分時段表等指令。','https://www.canva.com/design/DAHb5n9GLKw/txKk_XNkunjIbPcsnIZqoQ/view'],
+ ['biz','回留言','留言回覆指令卡','回粉絲留言不卡詞的 7 個指令，附範例。','https://drive.google.com/file/d/1UFjMczwb7R2TZyYB2lzD-yedgCVYqJzH/view'],
+ ['biz','排程','一週排程指令卡','把一週要發的內容排好的 7 個指令。','https://drive.google.com/file/d/11Jwd4X72aoXYF7iw8STMdcJFMoEQ0ICb/view'],
+ ['biz','目標','年度目標指令卡','幫自己定年度目標的 7 個指令，附追問和範例。','https://drive.google.com/file/d/1AbIilqnlPmdH53o-caBuVud20dbIk1fI/view'],
+ ['biz','強項','強項盤點指令卡','找出自己強項、定位內容方向的 7 個指令。','https://drive.google.com/file/d/1AYTMK1ZuUrSBWw163CgqS3l4-wPb3dpe/view'],
+ ['meta','定位','生命靈數定位速查卡','生命靈數 1～9 號，各自適合的自媒體定位。','https://www.canva.com/design/DAHbRkT4G5w/R_qcHuH27PKSMqfuR4AETw/view'],
+ ['meta','運勢','本週運勢選題卡','查日主、配題型、排成一週，7 個指令直接複製。','https://www.canva.com/design/DAHb5nuCDwk/wOle9LrrwWb3Jq-D84EX0w/view']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='all';
+const q=document.getElementById('q'),out=document.getElementById('out'),chips=document.getElementById('chips');
+document.getElementById('nTotal').textContent=D.length;
+const count=id=>D.filter(d=>d[0]===id).length;
+chips.innerHTML=[{id:'all',name:'全部'}].concat(CATS).map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${c.id==='all'}">${esc(c.name)}<small>${c.id==='all'?D.length:count(c.id)}</small></button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render();window.scrollTo({top:document.querySelector('.list').offsetTop-140,behavior:'smooth'})});
+q.addEventListener('input',render);
+function card(d){const c=CATS.find(x=>x.id===d[0]);return `<a class="card" href="${esc(d[4])}"><div class="drawer k-${d[0]}"><i>${c.en}</i><b>${esc(d[1])}</b></div><div class="cinfo"><h3>${esc(d[2])}${d[5]?'<span class="new">NEW</span>':''}</h3><p>${esc(d[3])}</p><div class="foot"><span class="kw">LINE 回 <b>${esc(d[1])}</b></span><span class="open">打開</span></div></div></a>`}
+function render(){const t=q.value.trim().toLowerCase();
+ const hit=D.filter(d=>(cat==='all'||d[0]===cat)&&(!t||(d[1]+d[2]+d[3]).toLowerCase().includes(t)));
+ if(!hit.length){out.innerHTML=`<div class="empty"><b>沒找到「${esc(q.value)}」</b>換個詞試試，或直接在官方 LINE 問我。</div>`;return}
+ out.innerHTML=CATS.filter(c=>hit.some(d=>d[0]===c.id)).map(c=>{const items=hit.filter(d=>d[0]===c.id).sort((a,b)=>(b[5]||0)-(a[5]||0));return `<div class="group"><div class="group-h"><h2>${esc(c.name)}</h2><span>${esc(c.note)}・${items.length} 份</span></div><div class="grid">${items.map(card).join('')}</div></div>`}).join('');
+}
+render();
+}
+</script>
+</body>
+</html>
