@@ -65,9 +65,10 @@ body{background:var(--paper2);overflow-x:clip}
 .card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;text-decoration:none;color:inherit;background:rgba(250,250,249,.85);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:14px;box-shadow:0 14px 30px -22px rgba(72,73,75,.5);transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-2px);box-shadow:0 20px 36px -22px rgba(72,73,75,.6)}
 .card:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
-.drawer{position:relative;border-radius:12px;aspect-ratio:1/1.12;background:radial-gradient(80% 70% at 15% 0%,#F4F4F3,rgba(244,244,243,0) 70%),linear-gradient(165deg,#E2E2E1,#CFD0CF);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;overflow:hidden}
+.drawer{position:relative;border-radius:12px;aspect-ratio:4/5;background:radial-gradient(80% 70% at 15% 0%,#F4F4F3,rgba(244,244,243,0) 70%),linear-gradient(165deg,#E2E2E1,#CFD0CF);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;overflow:hidden}
 .drawer::before{content:"";position:absolute;left:50%;top:12px;width:26px;height:5px;margin-left:-13px;border-radius:3px;background:rgba(72,73,75,.28)}
 .drawer b{font-family:var(--f-title);font-size:19px;line-height:1.2;text-align:center;padding:0 6px;color:var(--charcoal);word-break:keep-all}
+.drawer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:1;background:#fff}
 .drawer i{font-family:var(--f-tag);font-style:normal;font-size:10px;letter-spacing:.18em;color:var(--champ)}
 .drawer.k-edit{background:radial-gradient(80% 70% at 15% 0%,#F6F2EE,rgba(246,242,238,0) 70%),linear-gradient(165deg,#E4DCD4,#D3C8BE)}
 .drawer.k-ai{background:radial-gradient(80% 70% at 15% 0%,#F2F3F4,rgba(242,243,244,0) 70%),linear-gradient(165deg,#DADDE0,#C7CBCF)}
@@ -214,7 +215,9 @@ const count=id=>D.filter(d=>d[0]===id).length;
 chips.innerHTML=[{id:'all',name:'全部'}].concat(CATS).map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${c.id==='all'}">${esc(c.name)}<small>${c.id==='all'?D.length:count(c.id)}</small></button>`).join('');
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render();window.scrollTo({top:document.querySelector('.list').offsetTop-140,behavior:'smooth'})});
 q.addEventListener('input',render);
-function card(d){const c=CATS.find(x=>x.id===d[0]);return `<a class="card" href="${esc(d[4])}"><div class="drawer k-${d[0]}"><i>${c.en}</i><b>${esc(d[1])}</b></div><div class="cinfo"><h3>${esc(d[2])}${d[5]?'<span class="new">NEW</span>':''}</h3><p>${esc(d[3])}</p><div class="foot"><span class="kw">LINE 回 <b>${esc(d[1])}</b></span><span class="open">打開</span></div></div></a>`}
+const COV={'剪片':'DAHbQRK6ORM','流程':'DAHbRrp-WIY','封面':'DAHbR4YuEJo','切片':'DAHccdt6ZaY','串接':'DAHcFEkkmdw','自動發':'DAHbythuIrY','元素':'DAHbFjSnshY'};
+function cov(d){const m=d[4].match(/\/design\/(D[\w-]{10})/)||d[4].match(/\/file\/d\/([\w-]+)/);return COV[d[1]]||(m&&m[1])}
+function card(d){const c=CATS.find(x=>x.id===d[0]);return `<a class="card" href="${esc(d[4])}"><div class="drawer k-${d[0]}"><i>${c.en}</i><b>${esc(d[1])}</b>${cov(d)?`<img src="../assets/guides/covers/${cov(d)}.jpg" alt="${esc(d[2])} 封面" loading="lazy" onerror="this.remove()">`:''}</div><div class="cinfo"><h3>${esc(d[2])}${d[5]?'<span class="new">NEW</span>':''}</h3><p>${esc(d[3])}</p><div class="foot"><span class="kw">LINE 回 <b>${esc(d[1])}</b></span><span class="open">打開</span></div></div></a>`}
 function render(){const t=q.value.trim().toLowerCase();
  const hit=D.filter(d=>(cat==='all'||d[0]===cat)&&(!t||(d[1]+d[2]+d[3]).toLowerCase().includes(t)));
  if(!hit.length){out.innerHTML=`<div class="empty"><b>沒找到「${esc(q.value)}」</b>換個詞試試，或直接在官方 LINE 問我。</div>`;return}
