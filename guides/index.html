@@ -113,7 +113,7 @@ footer .btn-ghost{color:#E9E8E6;border:1px solid rgba(255,255,255,.35)}
         <div class="tag">Free Guides · 懶人包總目錄</div>
         <h1>風格研究所的懶人包，<br>全部都在這裡。</h1>
         <p class="lead">剪輯、AI 指令、企劃腳本、接案經營，挑一份點開就能用。看到喜歡的，也可以在官方 LINE 回卡片上的關鍵字，懶人包會自動傳給你。</p>
-        <div class="stat"><div><b id="nTotal">38</b><span>份免費懶人包</span></div><div><b>5</b><span>個主題分類</span></div></div>
+        <div class="stat"><div><b id="nTotal">51</b><span>份免費懶人包</span></div><div><b>5</b><span>個主題分類</span></div></div>
       </div>
       <a class="paid" href="https://portaly.cc/zw.weiwei/product/4edpKNXJZn9TJ3vuhwuB">
         <div class="tag">Paid · 付費指令包</div>
@@ -167,6 +167,19 @@ const CATS=[
  {id:'meta',name:'命理選題',en:'MYSTIC',note:'用命理找選題靈感'}
 ];
 const D=[
+ ['biz','設定','Reels 推薦設定 7 指令','4 個讓 Reels 推給非粉絲的設定，加上叫 AI 客製發片前檢查表的指令。','https://canva.link/0kc5rxjjp3mr4ri',1],
+ ['biz','會議','會議錄音整理 7 指令','會議錄音丟 NotebookLM 列結論和待辦，再改成給客戶的確認訊息。','https://canva.link/0p6blbh3fkaut87',1],
+ ['biz','需求單','語音變剪輯需求單','客戶的長語音轉成需求單：長度、用途、必放、不要、交件日，7 個指令。','https://canva.link/ec34x2xv2wuqeoz',1],
+ ['edit','15秒','15 秒廣告版 7 指令','長片剪成 15 秒廣告版：只挑 3 句、第一秒就上字。','https://canva.link/nbc1w5kzz2w1lhb',1],
+ ['edit','開場','3 款開場動畫指令','關鍵字爆開、數字跳動、介面滑入，填標題和品牌色就能做。','https://canva.link/h6jdj45szgd27li',1],
+ ['edit','好剪','錄口播檢查清單','錄的時候多做 3 件事，Claude 剪起來更快，附 7 個指令。','https://canva.link/g1y51jna9t7jeok',1],
+ ['edit','片尾','批次套片尾 7 指令','先做一次片尾規範，再讓 Claude 一次套好 10 支，最後只抽查 3 秒。','https://canva.link/hciif40ab9knc05',1],
+ ['ai','裝好','AI 剪口播 7 指令','用 Claude 剪口播的 7 個指令，加上安裝前要準備的清單。','https://canva.link/lpip88kde2fr3bd',1],
+ ['ai','生成','AI 生成影片工具指令','Kling、Flow、Runway、海螺怎麼挑，7 個指令幫你選工具、寫提示詞。','https://canva.link/aytfdyz1zlea3k1',1],
+ ['ai','版型','Claude 做 IG 字卡版型','不會設計也能請 Claude 做封面、內頁、結尾 3 張，再存成規則。','https://canva.link/vf45xffjekmcwxg',1],
+ ['ai','新手問','Claude 剪片新手清單','要錢嗎、要會寫程式嗎、手機可以嗎，從準備到剪出第一支的 7 個指令。','https://canva.link/47c74yaq9awnlqm',1],
+ ['plan','打光','0 元手機打光 3 種擺法','面窗光、側窗光加白紙、晚上用檯燈，每種都有 AI 指令幫你畫擺位。','https://canva.link/5th3afijcv9uqgz',1],
+ ['meta','互動','3 種互動設計範本','對號入座、二選一、測驗加分享，命理題的互動設計套到任何主題。','https://canva.link/gj4hilo9oxd125d',1],
  ['edit','斷句','3 個 AI 字幕指令','斷句、重點字、抓錯字三個指令直接複製，還有一次跑完的合併版。','https://www.canva.com/design/DAHby3NLmkc/TvK8mt-l3s67PmSoHD93TQ/view',1],
  ['edit','規則','越剪越好 7 指令','把修改意見變成自己的剪輯規範，版本數越改越少。','https://www.canva.com/design/DAHb5r73eWk/IL8O5XIePvdry_DQuPmEVQ/view'],
  ['edit','剪映','剪映新手 5 功能','分割、自動字幕、降噪、關鍵影格、變速，剪片時打開照著點。','https://drive.google.com/file/d/1GB-ZJHt5Roto1BVkqxz33sg6HX8dHPOl/view'],
@@ -215,7 +228,7 @@ const count=id=>D.filter(d=>d[0]===id).length;
 chips.innerHTML=[{id:'all',name:'全部'}].concat(CATS).map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${c.id==='all'}">${esc(c.name)}<small>${c.id==='all'?D.length:count(c.id)}</small></button>`).join('');
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render();window.scrollTo({top:document.querySelector('.list').offsetTop-140,behavior:'smooth'})});
 q.addEventListener('input',render);
-const COV={'剪片':'DAHbQRK6ORM','流程':'DAHbRrp-WIY','封面':'DAHbR4YuEJo','切片':'DAHccdt6ZaY','串接':'DAHcFEkkmdw','自動發':'DAHbythuIrY','元素':'DAHbFjSnshY'};
+const COV={'剪片':'DAHbQRK6ORM','流程':'DAHbRrp-WIY','封面':'DAHbR4YuEJo','切片':'DAHccdt6ZaY','串接':'DAHcFEkkmdw','自動發':'DAHbythuIrY','元素':'DAHbFjSnshY','設定':'cl-0kc5rxjjp3mr4ri','會議':'cl-0p6blbh3fkaut87','需求單':'cl-ec34x2xv2wuqeoz','15秒':'cl-nbc1w5kzz2w1lhb','開場':'cl-h6jdj45szgd27li','好剪':'cl-g1y51jna9t7jeok','片尾':'cl-hciif40ab9knc05','裝好':'cl-lpip88kde2fr3bd','生成':'cl-aytfdyz1zlea3k1','版型':'cl-vf45xffjekmcwxg','新手問':'cl-47c74yaq9awnlqm','打光':'cl-5th3afijcv9uqgz','互動':'cl-gj4hilo9oxd125d'};
 function cov(d){const m=d[4].match(/\/design\/(D[\w-]{10})/)||d[4].match(/\/file\/d\/([\w-]+)/);return COV[d[1]]||(m&&m[1])}
 function card(d){const c=CATS.find(x=>x.id===d[0]);return `<a class="card" href="${esc(d[4])}"><div class="drawer k-${d[0]}"><i>${c.en}</i><b>${esc(d[1])}</b>${cov(d)?`<img src="../assets/guides/covers/${cov(d)}.jpg" alt="${esc(d[2])} 封面" loading="lazy" onerror="this.remove()">`:''}</div><div class="cinfo"><h3>${esc(d[2])}${d[5]?'<span class="new">NEW</span>':''}</h3><p>${esc(d[3])}</p><div class="foot"><span class="kw">LINE 回 <b>${esc(d[1])}</b></span><span class="open">打開</span></div></div></a>`}
 function render(){const t=q.value.trim().toLowerCase();
