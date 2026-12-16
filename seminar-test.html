@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>實體講座報名（測試）｜風格研究所</title>
+<meta name="description" content="風格研究所實體講座線上報名（付款測試頁）。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.apply{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:start}
+.form,.done{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px;display:grid;gap:20px}
+.form h2{margin:0;font-size:22px}
+.field{display:grid;gap:6px}
+.field label{font-size:14px}
+.field label i{font-style:normal;color:#a0584b;margin-left:2px}
+.field input{font:inherit;font-size:16px;color:var(--charcoal);background:#fff;border:1px solid rgba(72,73,75,.28);border-radius:12px;padding:11px 14px;width:100%}
+.field input:focus{outline:2px solid var(--champ);outline-offset:1px;border-color:transparent}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--smoke)}
+.check input{width:18px;height:18px;margin-top:4px;accent-color:var(--charcoal)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#a0584b;font-size:14px;min-height:1em;margin:0}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px}
+.total b{font-family:var(--f-num);font-weight:500;font-size:30px}
+.btn-pay{width:100%;font-size:17px;padding:15px 20px}
+.info{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none;font-size:15px}
+.info li{display:grid;grid-template-columns:64px 1fr;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.info li span{font-family:var(--f-body);font-style:normal;font-size:15px;color:var(--charcoal)}
+.info li span:first-child{color:var(--champ)}
+.test-flag{display:inline-block;font-size:12px;background:#a0584b;color:#fff;border-radius:999px;padding:2px 12px;letter-spacing:.06em}
+.done{text-align:center;justify-items:center;padding:44px 28px}
+.done .ok{width:60px;height:60px;border-radius:50%;background:var(--charcoal);color:#fff;display:grid;place-items:center;font-size:28px}
+.done.fail .ok{background:#a0584b}
+.done .order{font-family:var(--f-body);letter-spacing:.04em;font-size:15px;background:var(--ivory);border-radius:12px;padding:10px 16px}
+.done .ver{font-size:13px;color:var(--smoke)}
+.side{display:grid;gap:16px;position:sticky;top:96px}
+.side .hero-card ol{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+.side .hero-card ol li{display:list-item;border:0;padding:0;grid-template-columns:none}
+@media (max-width:860px){.apply{grid-template-columns:1fr}.side{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="風格研究所 首頁"><img src="assets/logo.png" alt="風格研究所 Logo"><span><b>風格研究所</b><small>STYLE LAB</small></span></a>
+    <nav class="links" aria-label="主選單"><a href="index.html#shop">指令包</a><a href="services.html">服務報價</a><a href="workshop.html">剪輯工作坊</a><a href="coaching.html">陪跑班</a><a href="lab.html">工具實驗室</a><a href="index.html#about">關於</a></nav>
+    <a class="btn btn-dark" href="services.html#quote">合作洽詢</a>
+  </div>
+</header>
+<main id="top">
+  <div class="paper sub-hero">
+    <div class="light" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="tag">Seminar · 實體講座 <span class="test-flag">付款測試頁</span></div>
+      <h1>實體講座報名<br>線上刷卡，馬上保留位子。</h1>
+      <p class="lead">填好資料按「立即報名」，會帶你到統一金流 PAYUNi 安全付款頁。刷卡成功會自動回到這一頁，顯示報名成功。</p>
+    </div>
+  </div>
+
+  <section style="background:var(--ivory)">
+    <div class="wrap apply">
+      <div>
+        <form class="form" id="payForm" method="post" novalidate>
+          <h2>報名資料</h2>
+          <div class="field"><label for="name">姓名<i>*</i></label><input id="name" name="name" autocomplete="name" maxlength="40" required></div>
+          <div class="field"><label for="phone">手機<i>*</i></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required placeholder="09xx-xxx-xxx"></div>
+          <div class="field"><label for="email">Email<i>*</i></label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required placeholder="付款收據會寄到這裡"></div>
+          <label class="check"><input type="checkbox" id="agree"><span>我了解這是付款測試，金額 NT$1。</span></label>
+          <div class="hp" aria-hidden="true"><label>網站<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="total"><span class="muted">應付金額</span><b>NT$1</b></div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn btn-dark btn-pay" type="submit" id="payBtn">立即報名・付款 NT$1</button>
+          <p class="muted" style="font-size:13px;margin:0">付款由統一金流 PAYUNi 處理，本站不會經手或儲存你的卡號。</p>
+        </form>
+
+        <div class="done" id="done" hidden>
+          <div class="ok" aria-hidden="true">✓</div>
+          <h2 id="doneTitle">報名成功！</h2>
+          <p class="muted" id="doneText">已收到你的付款，講座座位幫你保留好了。<br>行前通知會用 Email 寄給你，也歡迎加入官方 LINE 接收提醒。</p>
+          <div class="order" id="doneOrder" hidden></div>
+          <div class="ver" id="doneVer"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+            <a class="btn btn-dark" id="doneLine" href="https://lin.ee/Q5kmamu" target="_blank" rel="noopener">加入官方 LINE</a>
+            <a class="btn btn-line" id="doneRetry" href="seminar-test.html" hidden>重新報名</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="hero-card">
+          <div class="tag">Seminar info</div>
+          <h3>講座資訊（測試）</h3>
+          <ul class="info">
+            <li><span>主題</span><span>實體講座（測試用）</span></li>
+            <li><span>時間</span><span>另行通知</span></li>
+            <li><span>地點</span><span>高雄（另行通知）</span></li>
+            <li><span>費用</span><span>NT$1（付款測試）</span></li>
+          </ul>
+        </div>
+        <div class="hero-card">
+          <div class="tag">How it works</div>
+          <h3>報名流程</h3>
+          <ol>
+            <li>填姓名、手機、Email</li>
+            <li>到 PAYUNi 付款頁刷卡</li>
+            <li>自動回到本頁，看到「報名成功」就完成了</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div style="max-width:520px">
+        <div class="tag" style="color:#C2AE9D">Let's work together</div>
+        <h2 style="margin:12px 0 16px">有想拍的品牌故事，<br>私訊我們聊聊。</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-light" href="https://lin.ee/Q5kmamu" target="_blank" rel="noopener">加入官方 LINE</a><a class="btn btn-ghost" href="https://portaly.cc/zw.weiwei" target="_blank" rel="noopener">作品集</a></div>
+      </div>
+      <div class="contact">
+        <span class="logo-chip"><img src="assets/logo.png" alt="風格研究所 Logo"></span>
+        <span><b>風格研究所 STYLE LAB</b></span>
+        <span>Instagram　<a href="https://www.instagram.com/_stylelab.2025/" target="_blank" rel="noopener">@_stylelab.2025</a>・<a href="https://www.instagram.com/zw______/" target="_blank" rel="noopener">@zw______</a></span>
+        <span>作品集　portaly.cc/zw.weiwei</span>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 風格研究所 Style Lab</span><span>服務條款・隱私權政策・退款說明</span></div>
+  </div>
+</footer>
+<script>
+(function () {
+  // Cloudflare Worker（PAYUNi 中介）網址：部署後填入
+  var WORKER = '';
+  var f = document.getElementById('payForm');
+  var err = document.getElementById('err');
+  var btn = document.getElementById('payBtn');
+  var q = new URLSearchParams(location.search);
+  var pay = q.get('pay');
+
+  function show(state) {
+    var done = document.getElementById('done');
+    f.hidden = true; done.hidden = false;
+    var order = (q.get('order') || '').replace(/[^A-Za-z0-9_-]/g, '');
+    if (state === 'success') {
+      if (order) { var o = document.getElementById('doneOrder'); o.hidden = false; o.textContent = '訂單編號　' + order; }
+      if (WORKER && order) {
+        fetch(WORKER + '/status?order=' + order).then(function (r) { return r.json(); }).then(function (j) {
+          if (j.known && j.paid) document.getElementById('doneVer').textContent = '✓ 已和統一金流確認付款';
+        }).catch(function () {});
+      }
+    } else {
+      done.classList.add('fail');
+      done.querySelector('.ok').textContent = '!';
+      document.getElementById('doneTitle').textContent = state === 'fail' ? '付款沒有完成' : '報名沒有送出';
+      var msg = (q.get('msg') || '').slice(0, 60);
+      document.getElementById('doneText').textContent = state === 'fail'
+        ? '這次刷卡沒有成功' + (msg ? '（' + msg + '）' : '') + '，卡片不會被扣款。可以換一張卡再試一次，或到官方 LINE 跟我們說。'
+        : '資料或連線好像有點問題，請再試一次；一直失敗的話，到官方 LINE 跟我們說。';
+      document.getElementById('doneRetry').hidden = false;
+    }
+    window.scrollTo(0, document.getElementById('done').getBoundingClientRect().top + window.scrollY - 120);
+  }
+  if (pay) show(pay === 'success' ? 'success' : pay === 'fail' ? 'fail' : 'error');
+
+  f.addEventListener('submit', function (e) {
+    err.textContent = '';
+    var el = f.elements;
+    var name = el['name'].value.trim(), phone = el['phone'].value.trim(), email = el['email'].value.trim();
+    var bad = !name ? ['請填姓名。', 'name'] : !/^[0-9+\-\s()]{8,}$/.test(phone) ? ['手機號碼好像不對，再檢查一下。', 'phone']
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? ['Email 格式好像不對，再檢查一下。', 'email']
+      : !document.getElementById('agree').checked ? ['請勾選確認。', null] : null;
+    if (!bad && !WORKER) bad = ['付款功能還在設定中，請稍後再試。', null];
+    if (bad) { e.preventDefault(); err.textContent = bad[0]; if (bad[1]) el[bad[1]].focus(); return; }
+    f.action = WORKER + '/checkout';
+    btn.disabled = true; btn.textContent = '前往付款頁…';
+    setTimeout(function () { btn.disabled = false; btn.textContent = '立即報名・付款 NT$1'; }, 8000);
+  });
+})();
+</script>
+</body>
+</html>
