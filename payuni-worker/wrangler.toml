@@ -1,0 +1,10 @@
+name = "stylelab-payuni"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+PAYUNI_ENV = "test"
+SITE_PAGE = "https://stylelab-tw.github.io/seminar-test.html"
+PRICE = "1"
+PROD_DESC = "實體講座報名（測試）"
+# PAYUNI_MERID、PAYUNI_HASHKEY、PAYUNI_HASHIV 請用 `npx wrangler secret put 名稱` 或在 Cloudflare 後台設定，不要寫在這裡
