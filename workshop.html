@@ -161,12 +161,23 @@
         <div class="ws-form" id="wsDone" hidden>
           <h3>已收到你的報名</h3>
           <p>確認信已寄到你的 Email（沒看到請找一下垃圾郵件）。</p>
-          <ol class="ws-steps">
+          <div id="wsPay" hidden>
+            <p class="ws-sum" id="wsSum"></p>
+            <div class="ws-bank"><small>匯款資訊</small><pre id="wsBank"></pre><button type="button" class="ws-copy" id="wsCopy">複製帳號</button></div>
+            <form id="wsL5" novalidate>
+              <label class="fld">匯款後，填帳號末 5 碼 <i>*</i><input name="last5" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="例：12345"></label>
+              <p class="ws-err" id="wsL5Err" role="alert"></p>
+              <button class="btn btn-dark ws-submit" id="wsL5Btn" type="submit">送出末 5 碼</button>
+              <p class="ws-help">還沒匯也沒關係，確認信裡有匯款資訊，匯完再回來填，或直接傳 LINE 給我們。</p>
+            </form>
+            <p id="wsL5Done" hidden><b>收到了！</b>對帳完成會寄確認信給你，上課前會通知確切地點。</p>
+          </div>
+          <ol class="ws-steps" id="wsSteps">
             <li>1 天內我們會用 LINE 或 Email 傳匯款帳號給你。</li>
             <li>匯款後回傳帳號末 5 碼，對帳完成名額就保留給你。</li>
             <li>上課前會通知你確切地點。</li>
           </ol>
-          <a class="btn btn-dark" href="https://lin.ee/Q5kmamu" target="_blank" rel="noopener">加入官方 LINE</a>
+          <a class="btn btn-line" href="https://lin.ee/Q5kmamu" target="_blank" rel="noopener">加入官方 LINE</a>
         </div>
       </div>
     </div>
@@ -195,6 +206,7 @@
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzaYMatCqyk9lKMo4DRUhZGe8KMpsBTJtGokkbU8hOW1Y3kqMMfKmeHf8yXjb-DAOB7/exec';
   var f = document.getElementById('wsForm'), err = document.getElementById('wsErr'), btn = document.getElementById('wsBtn');
+  var regId = '', regEmail = '';
   function total() {
     var ws = f.querySelector('input[name=ws]:checked');
     return Number(ws.dataset.price) + (f.elements['claude'].checked ? 3000 : 0);
@@ -220,15 +232,57 @@
     body.set('website', el['website'].value);
     body.set('source', (location.search || document.referrer || '').slice(0, 200));
     btn.disabled = true; btn.textContent = '送出中…';
-    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: body })
-      .then(function () {
-        f.hidden = true;
-        var d = document.getElementById('wsDone'); d.hidden = false;
-        window.scrollTo({ top: d.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
+    function done(r) {
+      f.hidden = true;
+      var d = document.getElementById('wsDone'); d.hidden = false;
+      if (r && r.bank && r.bank.indexOf('請到後台') < 0) {
+        regId = r.id || ''; regEmail = email;
+        document.getElementById('wsSum').textContent = '場次：' + session + '｜金額 NT$' + Number(r.total || total()).toLocaleString('en-US') + '（未稅）';
+        document.getElementById('wsBank').textContent = r.bank;
+        document.getElementById('wsPay').hidden = false;
+        document.getElementById('wsSteps').hidden = true;
+      }
+      window.scrollTo({ top: d.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
+    }
+    fetch(ENDPOINT, { method: 'POST', body: body })
+      .then(function (res) { return res.json(); })
+      .then(function (r) {
+        if (r && r.ok === false) throw { msg: r.error };
+        done(r);
       })
-      .catch(function () {
-        err.textContent = '網路好像斷了，請再按一次；一直失敗的話，直接到官方 LINE 跟我們說。';
-        btn.disabled = false; btn.textContent = '送出報名';
+      .catch(function (x) {
+        if (x && x.msg) { err.textContent = x.msg; btn.disabled = false; btn.textContent = '送出報名'; return; }
+        // 讀不到回應時改用原本的送法（伺服器 1 分鐘內重送不會重複記錄）
+        fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: body })
+          .then(function () { done(null); })
+          .catch(function () {
+            err.textContent = '網路好像斷了，請再按一次；一直失敗的話，直接到官方 LINE 跟我們說。';
+            btn.disabled = false; btn.textContent = '送出報名';
+          });
+      });
+  });
+  document.getElementById('wsCopy').addEventListener('click', function () {
+    var t = document.getElementById('wsBank').textContent, b = this;
+    try { navigator.clipboard.writeText(t).then(function () { b.textContent = '已複製'; }); } catch (e) {}
+  });
+  document.getElementById('wsL5').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var l5 = this.elements['last5'].value.trim(), er = document.getElementById('wsL5Err'), b = document.getElementById('wsL5Btn');
+    er.textContent = '';
+    if (!/^\d{5}$/.test(l5)) { er.textContent = '請填 5 個數字。'; return; }
+    var body = new URLSearchParams();
+    body.set('form', 'apply_last5'); body.set('id', regId); body.set('email', regEmail); body.set('last5', l5);
+    b.disabled = true; b.textContent = '送出中…';
+    var form = this;
+    fetch(ENDPOINT, { method: 'POST', body: body })
+      .then(function (res) { return res.json(); })
+      .then(function (r) {
+        if (!r || r.ok === false) throw new Error((r && r.error) || '');
+        form.hidden = true; document.getElementById('wsL5Done').hidden = false;
+      })
+      .catch(function (x) {
+        er.textContent = (x && x.message) || '沒送成功，請再按一次，或直接把末 5 碼傳到官方 LINE。';
+        b.disabled = false; b.textContent = '送出末 5 碼';
       });
   });
 })();
