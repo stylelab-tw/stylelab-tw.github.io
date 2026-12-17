@@ -339,3 +339,30 @@ footer .logo-chip{justify-self:start}
 .views-tag svg{color:var(--champ);width:18px;height:18px}
 .views-tag b{color:var(--charcoal);font-size:21px;font-weight:700}
 @media (max-width:480px){.views-tag{left:8px;bottom:8px;top:auto;padding:6px 11px 6px 9px;font-size:12px}.views-tag b{font-size:16px}.views-tag svg{width:14px;height:14px}}
+
+/* 工作坊開班報名（12/17） */
+.ws-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:24px;align-items:start}
+.ws-info,.ws-form{background:var(--ivory);border-radius:18px;padding:26px}
+.ws-form{background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.ws-info dl{margin:0}.ws-info dl div{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--warm)}
+.ws-info dt{color:var(--champ)}.ws-info dd{margin:0}.ws-info small{color:var(--smoke)}
+.ws-price{margin-top:18px;display:flex;align-items:baseline;gap:6px;color:var(--charcoal)}.ws-price b{font-size:44px;line-height:1}.ws-price small{color:var(--smoke)}
+.ws-note{font-size:14px;color:var(--smoke)}.ws-note a{color:inherit}
+.ws-form h3{margin:0 0 6px;font-size:22px}.ws-help{font-size:13px;color:var(--smoke);margin:4px 0 14px}
+.ws-form fieldset{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ws-form legend{margin-bottom:8px}.ws-form i{color:#b0452f;font-style:normal}
+.opt{display:block;cursor:pointer;position:relative}.opt input{position:absolute;opacity:0}
+.opt span{display:block;border:1.5px solid var(--warm);border-radius:12px;padding:12px 14px;background:var(--ivory)}
+.opt b{display:block}.opt small{font-size:12px;color:var(--smoke)}
+.opt input:checked+span{border-color:var(--charcoal);background:#eef0f1}
+.opt input:focus-visible+span{outline:2px solid var(--champ);outline-offset:2px}
+.opt-wide{margin-bottom:14px}
+.fld{display:block;margin-bottom:12px}.fld input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--warm);border-radius:10px;background:var(--ivory)}
+.ws-form .hp{position:absolute;left:-9999px}
+.ws-total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0}.ws-total b{font-size:22px}
+.ws-err{color:#b0452f;min-height:1em;margin:0 0 6px;font-size:14px}
+.ws-submit{width:100%;justify-content:center}
+.ws-steps{padding-left:1.2em;margin:10px 0 18px}.ws-steps li{margin:6px 0}
+.ws-bar{display:none}
+@media (max-width:860px){.ws-grid{grid-template-columns:1fr}.ws-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;justify-content:space-between;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--charcoal);color:#fff}.ws-bar .btn{background:var(--champ);color:#fff}body.ws-page{padding-bottom:72px}}
+@media (max-width:420px){.ws-form fieldset{grid-template-columns:1fr}}
