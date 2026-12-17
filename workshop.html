@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="ws-page">
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="風格研究所 首頁"><img src="assets/logo.png" alt="風格研究所 Logo"><span><b>風格研究所</b><small>STYLE LAB</small></span></a>
@@ -27,7 +27,7 @@
         <h1>3 小時，<br>完成你的<br>第一支短影音。</h1>
         <p class="lead">不是把剪映按鈕按一遍，而是知道「這裡為什麼要剪」。零基礎可以來，用剪映實作，從一堆原始素材剪出一支 30～60 秒的完整作品。</p>
         <div class="cta">
-          <a class="btn btn-dark" href="apply.html">預約席次</a>
+          <a class="btn btn-dark" href="#signup">選場次報名</a>
           <a class="btn btn-line" href="#course-plans">看方案與價格</a>
         </div>
       </div>
@@ -35,7 +35,7 @@
         <div class="tag">Course Info</div>
         <ul>
           <li><span>i</span><div><b>3 小時實作</b><small>剪映實作，零基礎可以來</small></div></li>
-          <li><span>ii</span><div><b>一對一／2～4 人小班</b><small>預約後安排時間與地點</small></div></li>
+          <li><span>ii</span><div><b>每班限 6 人</b><small>固定場次開班，一對一另約</small></div></li>
           <li><span>iii</span><div><b>課後作品點評 1 次</b><small>加入限定 QA 交流群</small></div></li>
         </ul>
       </aside>
@@ -122,24 +122,56 @@
 
   <section class="paper" id="signup">
     <div class="wrap">
-      <div class="signup">
-        <div>
-          <div class="tag">Sign up</div>
-          <h2>先完成第一支，才會有第二支。</h2>
-          <dl class="info">
-            <div><dt>開課日期</dt><dd>預約後即可安排</dd></div>
-            <div><dt>時間、地點</dt><dd>預約後與你確認</dd></div>
-            <div><dt>席次</dt><dd>一對一／2～4 人小班制</dd></div>
-            <div><dt>聯絡方式</dt><dd>風格研究所官方 LINE@</dd></div>
+      <div class="tag">Sign up</div>
+      <h2>選一個場次，先完成第一支。</h2>
+      <div class="ws-grid">
+        <div class="ws-info">
+          <dl>
+            <div><dt>可選場次</dt><dd>2027/1/18（日）<br>2027/2/8（日）</dd></div>
+            <div><dt>上課時間</dt><dd>13:00–16:00（共 3 小時）<br><small>進階方案延長到 17:00</small></dd></div>
+            <div><dt>上課地點</dt><dd>高雄（報名後通知確切地點）</dd></div>
+            <div><dt>上課方式</dt><dd>線下實體工作坊・用手機或筆電剪映</dd></div>
+            <div><dt>每班人數</dt><dd>每班限 6 人・一個一個看你剪</dd></div>
+            <div><dt>你要準備</dt><dd>手機裡一段 60～90 秒想剪的口播素材</dd></div>
           </dl>
+          <div class="ws-price"><span>NT$</span><b>5,000</b><small>起／位（未稅）</small></div>
+          <p class="ws-note">想要一對一？Pro 專屬方案 NT$9,800 一樣用預約，<a href="https://lin.ee/Q5kmamu" target="_blank" rel="noopener">傳 LINE 約時間</a>。</p>
         </div>
-        <div class="signup-cta">
-          <a class="btn btn-dark" href="apply.html">前往報名表單</a>
-          <a class="btn btn-line" href="https://lin.ee/Q5kmamu" target="_blank" rel="noopener">加入 LINE 好友詢問</a>
+        <form class="ws-form" id="wsForm" novalidate>
+          <h3>挑一個場次，送出報名</h3>
+          <p class="ws-help">先留姓名、Email、LINE 就好，其他資料報名後再補。</p>
+          <fieldset><legend>挑場次 <i>*</i></legend>
+            <label class="opt"><input type="radio" name="session" value="2027/1/18（日）13:00–16:00" checked><span><b>1/18（日）</b><small>13:00–16:00・高雄</small></span></label>
+            <label class="opt"><input type="radio" name="session" value="2027/2/8（日）13:00–16:00"><span><b>2/8（日）</b><small>13:00–16:00・高雄</small></span></label>
+          </fieldset>
+          <fieldset><legend>挑方案 <i>*</i></legend>
+            <label class="opt"><input type="radio" name="ws" value="ws_basic" data-price="5000" checked><span><b>基礎方案 NT$5,000</b><small>剪輯 3 小時</small></span></label>
+            <label class="opt"><input type="radio" name="ws" value="ws_adv" data-price="7300"><span><b>進階方案 NT$7,300</b><small>剪輯 3H＋企劃 1H</small></span></label>
+          </fieldset>
+          <label class="opt opt-wide"><input type="checkbox" name="claude" value="claude" data-price="3000"><span><b>加購 Claude 基本教學 ＋NT$3,000</b><small>2 小時，另約時間</small></span></label>
+          <label class="fld">姓名（請填本名） <i>*</i><input name="name" autocomplete="name" maxlength="40" required></label>
+          <label class="fld">Email <i>*</i><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
+          <label class="fld">LINE 名稱 <i>*</i><input name="lineName" maxlength="60" required placeholder="方便我們在官方 LINE 認出你"></label>
+          <div class="hp" aria-hidden="true"><label>網站<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="ws-total">合計（未稅）<b id="wsTotal">NT$5,000</b></p>
+          <p class="ws-err" id="wsErr" role="alert"></p>
+          <button class="btn btn-dark ws-submit" id="wsBtn" type="submit">送出報名</button>
+          <p class="ws-help">需要發票：學費另加 5% 營業稅，送出後在 LINE 跟我們說。開課前 3 天（含）以前可退費。</p>
+        </form>
+        <div class="ws-form" id="wsDone" hidden>
+          <h3>已收到你的報名</h3>
+          <p>確認信已寄到你的 Email（沒看到請找一下垃圾郵件）。</p>
+          <ol class="ws-steps">
+            <li>1 天內我們會用 LINE 或 Email 傳匯款帳號給你。</li>
+            <li>匯款後回傳帳號末 5 碼，對帳完成名額就保留給你。</li>
+            <li>上課前會通知你確切地點。</li>
+          </ol>
+          <a class="btn btn-dark" href="https://lin.ee/Q5kmamu" target="_blank" rel="noopener">加入官方 LINE</a>
         </div>
       </div>
     </div>
   </section>
+  <div class="ws-bar"><span>NT$5,000 起</span><a class="btn" href="#signup">選場次報名</a></div>
 </main>
 <footer>
   <div class="wrap">
@@ -159,5 +191,47 @@
     <div class="legal"><span>© 2026 風格研究所 Style Lab</span><span>服務條款・隱私權政策・退款說明</span></div>
   </div>
 </footer>
+<script>
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzaYMatCqyk9lKMo4DRUhZGe8KMpsBTJtGokkbU8hOW1Y3kqMMfKmeHf8yXjb-DAOB7/exec';
+  var f = document.getElementById('wsForm'), err = document.getElementById('wsErr'), btn = document.getElementById('wsBtn');
+  function total() {
+    var ws = f.querySelector('input[name=ws]:checked');
+    return Number(ws.dataset.price) + (f.elements['claude'].checked ? 3000 : 0);
+  }
+  f.addEventListener('change', function () { document.getElementById('wsTotal').textContent = 'NT$' + total().toLocaleString('en-US'); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.textContent = '';
+    var el = f.elements;
+    var name = el['name'].value.trim(), email = el['email'].value.trim(), line = el['lineName'].value.trim();
+    if (!name) { err.textContent = '請填姓名。'; el['name'].focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Email 格式好像不對，再檢查一下。'; el['email'].focus(); return; }
+    if (!line) { err.textContent = '請填 LINE 名稱，方便傳匯款資訊給你。'; el['lineName'].focus(); return; }
+    var session = f.querySelector('input[name=session]:checked').value;
+    var items = [f.querySelector('input[name=ws]:checked').value];
+    if (el['claude'].checked) items.push('claude');
+    var body = new URLSearchParams();
+    body.set('form', 'apply');
+    body.set('items', items.join(','));
+    body.set('name', name); body.set('email', email); body.set('lineName', line);
+    body.set('times', '開班場次：' + session);
+    body.set('note', '【工作坊開班報名】' + session + '・匯款');
+    body.set('website', el['website'].value);
+    body.set('source', (location.search || document.referrer || '').slice(0, 200));
+    btn.disabled = true; btn.textContent = '送出中…';
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: body })
+      .then(function () {
+        f.hidden = true;
+        var d = document.getElementById('wsDone'); d.hidden = false;
+        window.scrollTo({ top: d.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
+      })
+      .catch(function () {
+        err.textContent = '網路好像斷了，請再按一次；一直失敗的話，直接到官方 LINE 跟我們說。';
+        btn.disabled = false; btn.textContent = '送出報名';
+      });
+  });
+})();
+</script>
 </body>
 </html>
